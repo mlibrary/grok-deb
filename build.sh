@@ -31,6 +31,7 @@ mkdir -p grok/build && cd grok/build
 cmake \
   -DCMAKE_BUILD_TYPE=Release  \
   -DGRK_BUILD_DOC=ON          \
+  -DGRK_BUILD_MERCURY=OFF     \
   -DGRK_BUILD_JPEG=OFF        \
   -DGRK_BUILD_LCMS2=OFF       \
   -DGRK_BUILD_LIBPNG=OFF      \
