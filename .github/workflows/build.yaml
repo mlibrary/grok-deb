@@ -1,9 +1,7 @@
 name: Build grok deb packages
 
 on:
-  push:
-    tags:
-    - "*"
+  push: { tags: ["*"] }
   pull_request:
 
 jobs:
@@ -12,22 +10,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image:
-        - debian:12
-        - debian:13
         host:
         - ubuntu-24.04-arm
         - ubuntu-24.04
     runs-on: ${{ matrix.host }}
     container:
-      image: ${{ matrix.image }}
+      image: debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2 # https://hub.docker.com/_/debian?tag=trixie-20261123
     steps:
     - name: Install build dependencies
       run: |
         apt-get update
         apt-get install --yes --no-install-recommends git build-essential cmake doxygen ruby libjpeg62-turbo-dev liblcms2-dev libtiff-dev libpng-dev pkgconf
         gem install fpm -v 1.17.0
-    - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+    - uses: actions/checkout@v7.0.1
       with:
         submodules: recursive
     - name: git config
@@ -35,12 +30,12 @@ jobs:
     - name: build
       id: build_deb
       run: ./build.sh
-    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+    - uses: actions/upload-artifact@v7.0.2
       with:
         archive: false
         name: deb
         path: grok/build/grokj2k_*.deb
-    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+    - uses: actions/upload-artifact@v7.0.2
       with:
         archive: false
         name: changes
@@ -54,7 +49,7 @@ jobs:
     permissions:
       contents: write
     steps:
-    - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+    - uses: actions/download-artifact@v8.0.2
       with:
         path: artifacts
         merge-multiple: true
